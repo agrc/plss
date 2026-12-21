@@ -28,7 +28,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'short',
   timeStyle: 'short',
 });
-const limit = 3;
+const maxPhotoCount = 3;
 
 type PointLocation = {
   x: number;
@@ -204,7 +204,7 @@ export default function AddPoint({ active, color = '', geometry, dispatch, notes
                       { name: 'PNG', value: 'image/png' },
                       { name: 'JPEG', value: 'image/jpeg' },
                     ]}
-                    maxFileSize={limit}
+                    maxFileSize={10}
                     value={fields[name]}
                     onChange={onChange}
                   />
@@ -217,13 +217,13 @@ export default function AddPoint({ active, color = '', geometry, dispatch, notes
               />
             </Fragment>
           ))}
-          {limit - imageCount} more photos are allowed
+          {maxPhotoCount - imageCount} more photos are allowed
           <Button
             style="alternate"
-            state={imageCount >= limit ? 'disabled' : 'idle'}
+            state={imageCount >= maxPhotoCount ? 'disabled' : 'idle'}
             onClick={() => {
               const nextPage = imageCount + 1;
-              if (nextPage > limit) {
+              if (nextPage > maxPhotoCount) {
                 return;
               }
 

@@ -75,7 +75,7 @@ export default function MonumentPdf({ dispatch }: MonumentPdfProps) {
                 defaultFileName="existing-sheet"
                 path={`submitters/${currentUser?.uid ?? ''}/existing/${state.context.blmPointId ?? ''}`}
                 contentTypes={[{ name: 'PDF', value: 'application/pdf' }]}
-                maxFileSize={5}
+                maxFileSize={10}
                 value={value}
                 onChange={onChange}
               />

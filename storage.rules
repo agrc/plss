@@ -6,8 +6,8 @@ service firebase.storage {
   function isCurrentUser(uid) {
     return request.auth.uid == uid;
   }
-  function lessThan(megabytes) {
-    return request.resource != null && request.resource.size < (megabytes * 1024 * 1024);
+  function atMost(megabytes) {
+    return request.resource != null && request.resource.size <= (megabytes * 1024 * 1024);
   }
   function isAcceptableFile(file) {
     return (file.matches("^extra[0-9].(pdf|png|jpe?g)$") && (isImage() || isPdf())) ||
@@ -34,19 +34,19 @@ service firebase.storage {
       allow create, update: if false;
 
       match /profile/{file} {
-        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isImage() && lessThan(5);
+        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isImage() && atMost(10);
       }
 
       match /reference/{file} {
-        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isImage() && lessThan(5);
+        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isImage() && atMost(10);
       }
 
       match /new/{point_id}/{file} {
-        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isAcceptableFile(file) && lessThan(5);
+        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isAcceptableFile(file) && atMost(10);
       }
 
       match /existing/{point_id}/{file} {
-        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isPdf() && lessThan(5);
+        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isPdf() && atMost(10);
       }
     }
     match /under-review/{allPaths=**} {
@@ -54,7 +54,7 @@ service firebase.storage {
 
       match /{point_id}/{uid}/{file} {
         allow get: if isAuthenticated() && isCurrentUser(uid)
-        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isAcceptableFile(file) && lessThan(5);
+        allow create, update: if isAuthenticated() && isCurrentUser(uid) && hasAttachment() && isAcceptableFile(file) && atMost(10);
       }
     }
 
