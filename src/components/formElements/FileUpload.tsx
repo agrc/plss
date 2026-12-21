@@ -36,6 +36,7 @@ const validateSize = (actualSize: number, megabytes: number) => {
 };
 
 const FileUpload = ({ id, defaultFileName, path, contentTypes, maxFileSize, value, onChange }: FileUploadProps) => {
+  const fileSizeLimit = maxFileSize ?? 10;
   const { storage } = useFirebaseStorage();
   const uploadReference = useRef<StorageReference | undefined>(undefined);
   const [fileUrl, setFileUrl] = useState('');
@@ -86,9 +87,9 @@ const FileUpload = ({ id, defaultFileName, path, contentTypes, maxFileSize, valu
       () => {
         setUploadPercent(undefined);
         try {
-          if (validateSize(uploadTask.snapshot.totalBytes, maxFileSize ?? 5)) {
+          if (validateSize(uploadTask.snapshot.totalBytes, fileSizeLimit)) {
             setUploadError(
-              `You can only upload files smaller than ${maxFileSize}MB. You tried ${(
+              `You can only upload files up to ${fileSizeLimit}MB. You tried ${(
                 uploadTask.snapshot.totalBytes /
                 1024 /
                 1024

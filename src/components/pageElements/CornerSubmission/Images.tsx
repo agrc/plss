@@ -98,7 +98,7 @@ export default function MonumentImages() {
                   { name: 'PNG', value: 'image/png' },
                   { name: 'JPEG', value: 'image/jpeg' },
                 ]}
-                maxFileSize={5}
+                maxFileSize={10}
                 value={fields[name]}
                 onChange={onChange}
               />
@@ -121,7 +121,7 @@ export default function MonumentImages() {
                   { name: 'PNG', value: 'image/png' },
                   { name: 'JPEG', value: 'image/jpeg' },
                 ]}
-                maxFileSize={5}
+                maxFileSize={10}
                 value={fields[name]}
                 onChange={onChange}
               />
@@ -144,7 +144,7 @@ export default function MonumentImages() {
                   { name: 'PNG', value: 'image/png' },
                   { name: 'JPEG', value: 'image/jpeg' },
                 ]}
-                maxFileSize={5}
+                maxFileSize={10}
                 value={fields[name]}
                 onChange={onChange}
               />
@@ -170,7 +170,7 @@ export default function MonumentImages() {
                       { name: 'PNG', value: 'image/png' },
                       { name: 'JPEG', value: 'image/jpeg' },
                     ]}
-                    maxFileSize={5}
+                    maxFileSize={10}
                     value={fields[name]}
                     onChange={onChange}
                   />

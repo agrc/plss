@@ -102,13 +102,20 @@ describe('storage', () => {
     await assertSucceeds(point.child('test.png').put(loadImage(), { contentType }));
   });
 
-  it('disallows files greater than 5MB', async () => {
+  it('allows files up to 10MB and disallows larger files', async () => {
     const storage = testEnv.authenticatedContext(userId).storage();
 
-    const getRef = (submitter, imageName) => storage.ref(`submitters/${submitter}`).child(imageName);
+    const getRef = (submitter, imageName) =>
+      storage.ref(`submitters/${submitter}/new/${blmPoint}`).child(imageName);
+
+    await assertSucceeds(
+      getRef(userId, '10mb.png').put(createMBImage(10), {
+        contentType,
+      }),
+    );
 
     await assertFails(
-      getRef(userId, 'big.png').put(createMBImage(5.1), {
+      getRef(userId, 'over-10mb.png').put(createMBImage(10.1), {
         contentType,
       }),
     );
